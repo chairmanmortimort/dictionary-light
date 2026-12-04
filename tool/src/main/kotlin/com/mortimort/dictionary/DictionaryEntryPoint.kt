@@ -1,4 +1,4 @@
-package com.thelightphone.dictionary
+package com.mortimort.dictionary
 
 import com.thelightphone.sdk.EntryPoint
 import com.thelightphone.sdk.LightEntryPoint

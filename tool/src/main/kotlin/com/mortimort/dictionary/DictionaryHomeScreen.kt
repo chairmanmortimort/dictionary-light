@@ -1,10 +1,8 @@
-package com.thelightphone.dictionary
+package com.mortimort.dictionary
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.input.TextFieldState
-import com.thelightphone.sdk.rememberKeyboardOptions
 import androidx.compose.runtime.*
 import kotlinx.coroutines.Dispatchers
 import androidx.compose.ui.Alignment
@@ -13,6 +11,7 @@ import androidx.compose.ui.Modifier
 import com.thelightphone.sdk.InitialScreen
 import com.thelightphone.sdk.LightScreen
 import com.thelightphone.sdk.SealedLightActivity
+import com.thelightphone.sdk.textentry.LightTextEditResult
 import com.thelightphone.sdk.ui.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -38,8 +37,6 @@ class DictionaryHomeScreen(private val sealedActivity: SealedLightActivity) :
         val showRecents by viewModel.showRecents.collectAsState()
         val recentWords by viewModel.recentWords.collectAsState()
 
-        val searchState = remember { TextFieldState("") }
-        val kbFlow = rememberKeyboardOptions()
         var recentsExpanded by remember { mutableStateOf(false) }
 
         LightTheme(colors = themeColors) {
@@ -268,38 +265,46 @@ class DictionaryHomeScreen(private val sealedActivity: SealedLightActivity) :
                             .fillMaxSize()
                             .background(LightThemeTokens.colors.background),
                     ) {
-                        LightTextInputEditor(
-                            title = "Search Dictionary",
-                            state = searchState,
-                            keyboardOptionsFlow = kbFlow,
-                            onSubmit = { result: CharSequence ->
-                                val q = result.toString().trim()
-                                if (q.isNotBlank()) {
-                                    _lastQuery = q
-                                    viewModel.search(q)
-                                }
-                            },
-                            onBack = { /* stay on home screen */ },
-                            showBackButton = false,
-                            submitIcon = LightIcons.SEARCH,
-                            singleLine = true,
-                            leftBottomBarItem = LightBarButton.LightIcon(
-                                icon = LightIcons.SETTINGS,
-                                onClick = {
-                                    navigateTo(
-                                        screenFactory = { activity ->
-                                            CreditsScreen(
-                                                activity,
-                                                showRecentsFlow = viewModel.showRecents,
-                                                onToggleShowRecents = viewModel::toggleShowRecents,
-                                                onClearRecents = viewModel::clearRecents,
+                        LightTextField(
+                            label = "Search Dictionary",
+                            value = _lastQuery,
+                            placeholder = "Search Dictionary",
+                            onClick = {
+                                editText(
+                                    title = "Search Dictionary",
+                                    text = _lastQuery,
+                                    singleLine = true,
+                                    submitIcon = LightIcons.SEARCH,
+                                    leftBottomBarItem = LightBarButton.LightIcon(
+                                        icon = LightIcons.SETTINGS,
+                                        onClick = {
+                                            navigateTo(
+                                                screenFactory = { activity ->
+                                                    CreditsScreen(
+                                                        activity,
+                                                        showRecentsFlow = viewModel.showRecents,
+                                                        onToggleShowRecents = viewModel::toggleShowRecents,
+                                                        onClearRecents = viewModel::clearRecents,
+                                                    )
+                                                },
                                             )
                                         },
-                                    )
-                                },
-                                contentDescription = "Settings",
-                            ),
-                            modifier = Modifier.fillMaxSize(),
+                                        contentDescription = "Settings",
+                                    ),
+                                    onResult = { result ->
+                                        if (result is LightTextEditResult.Submitted) {
+                                            val q = result.text.trim()
+                                            if (q.isNotBlank()) {
+                                                _lastQuery = q
+                                                viewModel.search(q)
+                                            }
+                                        }
+                                    },
+                                )
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 2f.gridUnitsAsDp(), vertical = 2f.gridUnitsAsDp()),
                         )
 
                         // Recents — icon in bottom right (opens dedicated recents page).

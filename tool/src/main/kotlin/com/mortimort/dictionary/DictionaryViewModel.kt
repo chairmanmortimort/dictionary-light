@@ -1,4 +1,4 @@
-package com.thelightphone.dictionary
+package com.mortimort.dictionary
 
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit

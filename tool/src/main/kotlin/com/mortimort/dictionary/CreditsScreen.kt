@@ -1,4 +1,4 @@
-package com.thelightphone.dictionary
+package com.mortimort.dictionary
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*

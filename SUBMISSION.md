@@ -10,27 +10,20 @@ Light Tool Library metadata - paste into the **Add Tool** form.
 | **Tags** | Education *(provisional)* |
 
 ## Checklist
-- [x] versionCode bumped (4)
-- [x] Built with the latest `light-sdk` gitlink — `8d3238c` (the `v0.2.3` release tag; `sdkVersion=0.2.3` in `gradle.properties`)
+- [x] versionCode bumped (8)
+- [x] Built with the latest `light-sdk` gitlink — `caf6f41` (the `v0.2.15` release tag; `sdkVersion=0.2.15` in `gradle.properties`)
 - [x] Public repo created
 - [x] >=1 screenshot added (required for approval)
 - [x] Description <= 255 chars
 
 ## Build artifact
-- **Release APK (minified + shrink + arm64-v8a):** `Dictionary-1.3.0-release.apk`
-  - Package: `com.thelightphone.dictionary` / `serverPackage = com.lightos`
-  - versionName = 1.3.0, versionCode = 4 (verified inside the APK via aapt2)
-- **Debug APK:** `Dictionary-1.3.0-debug.apk`
-- **Source:** `tool/src/main/kotlin/com/thelightphone/dictionary/`
+- **Release APK (minified + shrink + arm64-v8a):** `Dictionary-1.3.4-release.apk`
+  - Package: `com.mortimort.dictionary` / `serverPackage = com.lightos`
+  - versionName = 1.3.4, versionCode = 8 (verified inside the APK via aapt2)
+- **Debug APK:** `Dictionary-1.3.4-debug.apk`
+- **Source:** `tool/src/main/kotlin/com/mortimort/dictionary/`
 
-## What's new in 1.3.0
-- **Recents** — recent words persist (max 10), shown under a bottom-left
-  "Recents" label that expands/collapses on tap; the list starts collapsed.
-- **Show recents toggle** in About — hides the section when off.
-  **Clear recents** with a tap-to-confirm step.
-- **1.2.0 fixes carried over:** pronunciation no longer renders as boxes
-  (IPA folded to a readable ASCII respelling); synonyms/antonyms are tappable
-  and open that word's entry in place.
-- Package `com.thelightphone.dictionary` (Light package-name requirements);
-  About page mirrors the Wikipedia Light tool's attribution (Definitions /
-  Data source / Tool); LICENSE carries no personal copyright line.
+## What's new in 1.3.4
+- Light SDK v0.2.15; text entry migrated to `LightScreen.editText`/`LightTextField`.
+- Tool package renamed to `com.mortimort.dictionary`.
+- 1.3.1–1.3.3 features carried forward: recents on a dedicated page, synonym navigation, `<ref>` cleanup, expanded recents, layout fixes.
